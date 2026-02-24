@@ -1,0 +1,78 @@
+{% extends "base.html" %}
+{% block content %}
+
+<h2 class="mb-4">📦 Order Details</h2>
+
+<!-- Order Summary -->
+<div class="card shadow-sm mb-4">
+<div class="card-body">
+
+<div class="row gy-3">
+
+<div class="col-md-3">
+<strong>Order ID</strong><br>
+#{{ order.id }}
+</div>
+
+<div class="col-md-3">
+<strong>Date</strong><br>
+{{ order.created_at|date:"d M Y" }}
+</div>
+
+<div class="col-md-3">
+<strong>Status</strong><br>
+<span class="badge bg-primary px-3 py-2">
+{{ order.status }}
+</span>
+</div>
+
+<div class="col-md-3 text-md-end">
+<strong>Total</strong><br>
+<span class="text-success fs-5 fw-bold">
+₹ {{ order.total }}
+</span>
+</div>
+
+</div>
+
+</div>
+</div>
+
+<!-- Ordered Products -->
+<div class="card shadow-sm">
+<div class="card-body">
+
+<h5 class="mb-3">Products in this order</h5>
+
+{% for item in items %}
+<div class="row align-items-center border-bottom py-3">
+
+<div class="col-md-2 text-center">
+<img src="{{ item.product.image.url }}"
+     class="img-fluid rounded border"
+     style="max-height:80px; object-fit:contain;">
+</div>
+
+<div class="col-md-4">
+<strong>{{ item.product.name }}</strong>
+</div>
+
+<div class="col-md-2">
+₹ {{ item.price }}
+</div>
+
+<div class="col-md-2">
+Qty: {{ item.quantity }}
+</div>
+
+<div class="col-md-2 text-end fw-bold text-success">
+₹ {{ item.total_price }}
+</div>
+
+</div>
+{% endfor %}
+
+</div>
+</div>
+
+{% endblock %}

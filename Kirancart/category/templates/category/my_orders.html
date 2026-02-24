@@ -1,0 +1,71 @@
+{% extends "base.html" %}
+{% block content %}
+
+<div class="container mt-5">
+
+<h2 class="mb-4">📦 My Orders</h2>
+
+{% if orders %}
+
+<div class="card shadow-sm p-3">
+
+<table class="table align-middle">
+
+<thead>
+<tr>
+<th>Order</th>
+<th>Total</th>
+<th>Date</th>
+<th></th>
+</tr>
+</thead>
+
+<tbody>
+{% for order in orders %}
+<tr>
+
+<td>
+<a href="{% url 'order_detail' order.id %}"
+   class="fw-semibold text-decoration-none">
+Order #{{ order.id }}
+</a>
+</td>
+
+<td class="text-success fw-bold">
+₹ {{ order.total }}
+</td>
+
+<td>
+{{ order.created_at|date:"d M Y" }}
+</td>
+
+<td class="text-end">
+<a href="{% url 'order_detail' order.id %}"
+   class="btn btn-sm btn-primary">
+View Details
+</a>
+</td>
+
+</tr>
+{% endfor %}
+</tbody>
+
+</table>
+
+</div>
+
+{% else %}
+
+<div class="alert alert-info">
+You have not placed any orders yet.
+</div>
+
+<a href="/" class="btn btn-primary">
+Start Shopping
+</a>
+
+{% endif %}
+
+</div>
+
+{% endblock %}

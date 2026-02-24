@@ -1,0 +1,95 @@
+{% extends "base.html" %}
+{% block content %}
+
+<div class="container mt-5">
+
+<h2 class="mb-4">🛒 Your Cart</h2>
+
+{% if products %}
+<div class="card shadow-sm p-3">
+
+<table class="table align-middle">
+
+<thead>
+<tr>
+    <th>Product</th>
+    <th>Price</th>
+    <th>Quantity</th>
+    <th>Total</th>
+    <th></th>
+</tr>
+</thead>
+
+<tbody>
+{% for p in products %}
+<tr>
+
+<td>
+<div class="d-flex align-items-center">
+    <img src="{{ p.image.url }}"
+         width="80"
+         class="me-3 rounded border">
+
+    <div>{{ p.name }}</div>
+</div>
+</td>
+
+<td>₹ {{ p.price }}</td>
+
+<td>
+<a href="{% url 'update_cart' p.id 'dec' %}"
+   class="btn btn-sm btn-outline-secondary">−</a>
+
+<span class="mx-2 fw-bold">{{ p.quantity }}</span>
+
+<a href="{% url 'update_cart' p.id 'inc' %}"
+   class="btn btn-sm btn-outline-secondary">+</a>
+</td>
+
+<td class="fw-bold text-success">
+₹ {{ p.total_price }}
+</td>
+
+<td>
+<a href="{% url 'remove_from_cart' p.id %}"
+   class="btn btn-sm btn-danger">
+Remove
+</a>
+</td>
+
+</tr>
+{% endfor %}
+</tbody>
+
+</table>
+</div>
+
+<!-- Cart Summary -->
+<div class="text-end mt-3">
+
+<h4>
+Total: <span class="text-success">₹ {{ total }}</span>
+</h4>
+
+<a href="/checkout/"
+   class="btn btn-success mt-2 px-4">
+Proceed to Checkout
+</a>
+
+</div>
+
+{% else %}
+
+<div class="alert alert-info">
+Your cart is empty.
+</div>
+
+<a href="/" class="btn btn-primary">
+Continue Shopping
+</a>
+
+{% endif %}
+
+</div>
+
+{% endblock %}

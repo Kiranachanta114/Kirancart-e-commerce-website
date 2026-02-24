@@ -1,0 +1,139 @@
+{% extends "base.html" %}
+{% block content %}
+
+<div class="row">
+
+<!-- Sidebar -->
+<div class="col-md-3">
+    <h5 class="mt-4">Filter by Price</h5>
+
+<form method="get">
+<input type="number" name="min" class="form-control mb-2" placeholder="Min price">
+<input type="number" name="max" class="form-control mb-2" placeholder="Max price">
+
+<button class="btn btn-primary w-100">Apply</button>
+</form>
+
+<br>
+
+<form method="get" class="mb-3">
+<select name="sort" class="form-select">
+    <option value="">Sort By</option>
+    <option value="low">Price Low to High</option>
+    <option value="high">Price High to Low</option>
+    <option value="new">Newest</option>
+</select>
+
+<button class="btn btn-primary w-100 mt-2">Apply</button>
+</form>
+
+<!-- <h5 class="mb-3">Categories</h5>
+
+<ul class="list-group">
+{% for cat in categories %}
+    <li class="list-group-item">
+        <strong>{{ cat.name }}</strong>
+
+        <ul class="list-unstyled ms-3 mt-2">
+        {% for sub in cat.subcategories.all %}
+            <li>
+                <a href="/subcategory/{{ sub.slug }}/"
+                   class="text-decoration-none">
+                   {{ sub.name }}
+                </a>
+            </li>
+        {% endfor %}
+        </ul>
+    </li>
+
+{% endfor %}
+</ul> -->
+</div>
+
+<!-- Products -->
+<div class="col-md-9">
+
+<h3>{{ subcategory.name }}</h3>
+
+<div class="row mt-3">
+
+{% for product in products %}
+<div class="col-md-4 mb-4">
+<div class="card p-3 shadow-sm text-center h-100">
+
+<img src="{{ product.image.url }}"
+     class="img-fluid mb-2"
+     style="max-height:150px; object-fit:contain;">
+
+<h6>{{ product.name }}</h6>
+
+<p class="text-success">₹ {{ product.price }}</p>
+
+<button class="btn btn-success mb-2"
+        onclick="addToCart({{ product.id }})">
+Add to Cart
+</button>
+
+<a href="/wishlist/add/{{ product.id }}/"
+   class="btn btn-outline-danger mb-2">
+❤️ Add to Wishlist
+</a>
+
+<a href="{% url 'product_detail' product.slug %}"
+   class="btn btn-primary">
+View
+</a>
+
+</div>
+</div>
+{% endfor %}
+
+</div>
+
+<!-- Pagination -->
+<nav class="mt-4">
+<ul class="pagination justify-content-center">
+
+{% if products.has_previous %}
+<li class="page-item">
+<a class="page-link"
+   href="?page={{ products.previous_page_number }}">
+Previous
+</a>
+</li>
+{% endif %}
+
+<li class="page-item active">
+<span class="page-link">
+Page {{ products.number }}
+</span>
+</li>
+
+{% if products.has_next %}
+<li class="page-item">
+<a class="page-link"
+   href="?page={{ products.next_page_number }}">
+Next
+</a>
+</li>
+{% endif %}
+
+</ul>
+</nav>
+
+</div>
+</div>
+
+<script>
+function addToCart(pid){
+    fetch("/add-to-cart/" + pid + "/")
+        .then(res => res.json())
+        .then(data => {
+            alert("Added to cart");
+            document.getElementById("cart-count").innerText =
+                data.cart_count;
+        });
+}
+</script>
+
+{% endblock %}

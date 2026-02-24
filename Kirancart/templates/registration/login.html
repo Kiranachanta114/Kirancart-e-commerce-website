@@ -1,0 +1,44 @@
+{% extends "base.html" %}
+{% block content %}
+
+<div class="row justify-content-center mt-5">
+
+<div class="col-md-4">
+
+<div class="card shadow-sm p-4">
+
+<h3 class="text-center mb-3">Login</h3>
+
+<form method="post">
+{% csrf_token %}
+
+<input class="form-control mb-3"
+       name="username"
+       placeholder="Username"
+       required>
+
+<input type="password"
+       class="form-control mb-3"
+       name="password"
+       placeholder="Password"
+       required>
+
+<button class="btn btn-primary w-100">
+Login
+</button>
+<br>
+<p class="text-center mt-3">
+New user?
+<a href="/signup/">Create account</a>
+</p>
+
+
+</form>
+
+</div>
+
+</div>
+
+</div>
+
+{% endblock %}

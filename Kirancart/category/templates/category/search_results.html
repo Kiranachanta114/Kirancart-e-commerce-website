@@ -1,0 +1,57 @@
+{% extends "base.html" %}
+{% block content %}
+
+<div class="container mt-4">
+
+<h3 class="mb-4">
+Search Results for 
+<span class="text-primary">"{{ query }}"</span>
+</h3>
+
+{% if products %}
+<div class="row">
+
+{% for product in products %}
+<div class="col-md-3 mb-4">
+
+<div class="card h-100 shadow-sm text-center p-3">
+
+<img src="{{ product.image.url }}"
+     class="img-fluid mb-2"
+     style="max-height:150px; object-fit:contain;">
+
+<h6 class="mt-2">{{ product.name|truncatewords:6 }}</h6>
+
+<p class="text-success fw-bold">
+₹ {{ product.price }}
+</p>
+
+<div class="d-grid gap-2">
+<a href="{% url 'product_detail' product.slug %}"
+   class="btn btn-primary btn-sm">
+View Product
+</a>
+</div>
+
+</div>
+
+</div>
+{% endfor %}
+
+</div>
+
+{% else %}
+
+<div class="alert alert-warning">
+No products found for "<strong>{{ query }}</strong>".
+</div>
+
+<a href="/" class="btn btn-primary">
+Back to Home
+</a>
+
+{% endif %}
+
+</div>
+
+{% endblock %}
